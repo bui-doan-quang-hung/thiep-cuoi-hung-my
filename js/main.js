@@ -323,12 +323,33 @@
         : "Cảm ơn " + data.name + " đã gửi lời chúc! Rất tiếc vì bạn không thể đến ♥";
       btn.disabled = false;
     };
+    if (data.wish) addWish({ name: data.name, wish: data.wish, time: "Vừa xong" }, true);
     if (W.rsvpEndpoint) {
       var fd = new FormData();
       Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
       fetch(W.rsvpEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(finish, finish);
     } else finish();
   });
+
+  /* ---------- Sổ lời chúc (đọc từ Google Sheet) ---------- */
+  function addWish(w, isNew) {
+    var list = $("#wishList");
+    var el = document.createElement("figure");
+    el.className = "wish" + (isNew ? " new" : "");
+    el.innerHTML = "<b></b><p></p><small></small>";
+    el.querySelector("b").textContent = w.name || "Khách mời";
+    el.querySelector("p").textContent = w.wish;
+    el.querySelector("small").textContent = w.time || "";
+    if (isNew) { list.insertBefore(el, list.firstChild); list.scrollTop = 0; }
+    else list.appendChild(el);
+    $("#wishes").hidden = false;
+  }
+  if (W.rsvpEndpoint && window.fetch) {
+    fetch(W.rsvpEndpoint + "?t=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) { (d.wishes || []).forEach(function (w) { addWish(w, false); }); })
+      .catch(function () {});
+  }
 
   /* ---------- Hiện dần khi cuộn ---------- */
   if ("IntersectionObserver" in window) {

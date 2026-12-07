@@ -5,7 +5,7 @@
  *          (Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai)
  * Sau đó copy URL dạng https://script.google.com/macros/s/.../exec vào js/config.js (rsvpEndpoint).
  */
-var HEADERS = ["Thời gian", "Họ và tên", "Tham dự", "Số người", "Lời chúc", "Khách bên"];
+var HEADERS = ["Thời gian", "Họ và tên", "Tham dự", "Số người", "Lời chúc", "Khách bên", "Ẩn"];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -32,6 +32,19 @@ function doPost(e) {
   }
 }
 
+/**
+ * Trả danh sách lời chúc (mới nhất trước) để hiện trên thiệp.
+ * Muốn ẩn một lời chúc: gõ "x" vào cột G (Ẩn) của dòng đó.
+ */
 function doGet() {
-  return ContentService.createTextOutput("Thiệp cưới RSVP đang hoạt động");
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var rows = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, 7).getDisplayValues() : [];
+  var wishes = [];
+  for (var i = rows.length - 1; i >= 0 && wishes.length < 200; i--) {
+    var r = rows[i];
+    if (!r[4] || String(r[6]).trim()) continue;
+    wishes.push({ time: r[0], name: r[1], wish: r[4] });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ wishes: wishes }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
