@@ -119,7 +119,10 @@
       var max = document.documentElement.scrollHeight - innerHeight;
       if (Math.abs(window.scrollY - AS.y) > 2) AS.y = window.scrollY; // khách đã tự cuộn
       AS.y = Math.min(max, AS.y + AS.speed * dt / 1000);
-      window.scrollTo({ top: AS.y, behavior: "instant" });
+      var de = document.documentElement;
+      de.style.scrollBehavior = "auto";
+      window.scrollTo(0, AS.y);
+      de.style.scrollBehavior = "";
       if (AS.y >= max - 1) { autoScrollStop(); return; }
     }
     AS.last = t;
