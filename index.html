@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiệp cưới Quang Hưng &amp; Trà My · 02.01.2027</title>
+<meta name="description" content="Trân trọng kính mời Quý khách đến chung vui cùng gia đình chúng tôi trong ngày cưới của Quang Hưng &amp; Trà My — 02.01.2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thiệp cưới Quang Hưng &amp; Trà My">
+<meta property="og:description" content="Trân trọng kính mời Quý khách đến chung vui cùng gia đình chúng tôi — 02.01.2027.">
+<meta property="og:image" content="https://bui-doan-quang-hung.github.io/thiep-cuoi-hung-my/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#5d041e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- Hình hoa trang trí dùng lại nhiều lần -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8e1430"/><stop offset="1" stop-color="#4a0318"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5f7a52"/><stop offset="1" stop-color="#2f4a2a"/>
+    </linearGradient>
+  </defs>
+  <symbol id="calla" viewBox="0 0 120 200">
+    <path d="M60 200 C58 150 55 110 62 70" stroke="#3d5a35" stroke-width="3" fill="none"/>
+    <path d="M60 160 C30 140 18 110 22 80 C40 100 55 125 60 160Z" fill="url(#leaf)"/>
+    <path d="M61 130 C90 118 104 92 100 66 C82 84 68 104 61 130Z" fill="url(#leaf)" opacity=".9"/>
+    <path d="M62 72 C40 60 34 30 50 6 C58 22 74 30 86 26 C84 50 76 66 62 72Z" fill="url(#petal)"/>
+    <path d="M62 70 C60 52 62 36 70 26" stroke="#e0b36a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="96" cy="40" r="4" fill="#fff" opacity=".9"/><circle cx="104" cy="52" r="3" fill="#fff" opacity=".8"/>
+    <circle cx="20" cy="50" r="3.5" fill="#fff" opacity=".85"/>
+  </symbol>
+</svg>
+
+<!-- ============ MÀN MỞ THIỆP: MÁY SAVE THE DATE ============ -->
+<section id="opener" aria-label="Mở thiệp">
+  <div class="op-head">
+    <p class="op-small">TOGETHER WITH THEIR FAMILIES</p>
+    <h1 class="op-title">Save the Date</h1>
+    <p class="op-names">QUANG HƯNG <span>♡</span> TRÀ MY</p>
+    <p class="op-guest" id="opGuest" hidden></p>
+  </div>
+
+  <div class="machine-wrap">
+    <div class="machine" id="machine">
+      <svg class="arch-text" viewBox="0 0 200 70" aria-hidden="true">
+        <path id="archPath" d="M30 62 Q100 2 170 62" fill="none"/>
+        <text><textPath href="#archPath" startOffset="50%" text-anchor="middle">SAVE THE DATE</textPath></text>
+      </svg>
+      <div class="m-dots"><i></i><i class="s"></i><b></b><i class="s"></i><i></i></div>
+      <div class="m-lights"><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
+      <div class="m-window">
+        <div class="reel" data-final="02"><div class="strip"></div></div>
+        <div class="reel" data-final="JAN"><div class="strip"></div></div>
+        <div class="reel" data-final="2027"><div class="strip"></div></div>
+      </div>
+      <div class="m-buttons"><i></i><i></i><i></i><b></b></div>
+      <div class="m-slot"></div>
+      <div class="m-bottom"><div class="coin"></div></div>
+      <div class="m-base"></div>
+      <button class="lever" id="lever" aria-label="Gạt cần để mở thiệp">
+        <span class="lever-stick"><span class="lever-ball"></span></span>
+        <span class="lever-hub"></span>
+      </button>
+    </div>
+  </div>
+
+  <p class="op-hint" id="opHint">GẠT CẦN ĐỂ MỞ THIỆP</p>
+  <button class="btn-open" id="btnOpen" hidden>Mở thiệp</button>
+</section>
+
+<!-- ============ NỘI DUNG THIỆP ============ -->
+<main id="card">
+
+  <!-- HERO: phong bì -->
+  <section class="hero">
+    <div class="envelope reveal">
+      <div class="env-back"></div>
+      <div class="env-photo"><img src="assets/photos/duc_0007.jpg" alt="Quang Hưng và Trà My"></div>
+      <div class="env-front"></div>
+      <div class="seal"><span>H&amp;M</span></div>
+      <svg class="flower f-env-r"><use href="#calla"/></svg>
+      <svg class="flower f-env-l"><use href="#calla"/></svg>
+      <div class="lace">
+        <div class="lace-in">
+          <span class="script">Quang Hưng</span>
+          <span class="amp">&amp;</span>
+          <span class="script">Trà My</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="become reveal">WE WILL BECOME<br>HUSBAND AND WIFE IN</p>
+    <div class="countdown reveal" data-countdown>
+      <div><b data-d>0</b><span>ngày</span></div>
+      <div><b data-h>0</b><span>giờ</span></div>
+      <div><b data-m>0</b><span>phút</span></div>
+      <div><b data-s>0</b><span>giây</span></div>
+    </div>
+  </section>
+
+  <!-- CẶP ĐÔI -->
+  <section class="couple">
+    <div class="couple-grid">
+      <figure class="polaroid p-left reveal">
+        <img src="assets/photos/duc_9502.jpg" alt="Chú rể Quang Hưng" loading="lazy">
+        <figcaption><span class="script sm">Chú rể</span><span class="cap">QUANG HƯNG</span></figcaption>
+      </figure>
+      <figure class="polaroid p-right reveal">
+        <figcaption class="top"><span class="script sm">Cô dâu</span><span class="cap">TRÀ MY</span></figcaption>
+        <img src="assets/photos/duc_9279.jpg" alt="Cô dâu Trà My" loading="lazy">
+      </figure>
+      <svg class="flower f-couple"><use href="#calla"/></svg>
+    </div>
+    <p class="story reveal">Tình yêu của anh và em là một hành trình kỳ diệu, vượt qua bao thử thách để cùng nhau bước đến ngày trọng đại – đám cưới của chúng mình. Đám cưới này là lời cam kết chân thành, là sự bắt đầu của một chương mới – nơi chúng ta cùng vun đắp tổ ấm, cùng sẻ chia mọi vui buồn và cùng nắm tay nhau đi đến cuối con đường mang tên hạnh phúc.</p>
+  </section>
+
+  <!-- JUST MARRIED -->
+  <section class="just">
+    <img src="assets/photos/duc_0435.jpg" alt="" loading="lazy">
+    <div class="just-text reveal">
+      <span class="script xl">Just</span>
+      <span class="married">MARRIED</span>
+    </div>
+  </section>
+
+  <!-- LỜI MỜI + HAI HỌ -->
+  <section class="invite">
+    <p class="guest-line reveal" id="guestLine" hidden></p>
+    <h2 class="invite-title reveal">TRÂN TRỌNG KÍNH MỜI QUÝ KHÁCH ĐẾN<br>CHUNG VUI CÙNG GIA ĐÌNH CHÚNG TÔI</h2>
+    <div class="families reveal">
+      <div>
+        <h3>NHÀ TRAI</h3>
+        <p>Ông: Bùi Quốc Việt</p>
+        <p>Bà: Đỗ Thị Hồng</p>
+        <p class="muted">Cúc Phương, Ninh Bình</p>
+      </div>
+      <div>
+        <h3>NHÀ GÁI</h3>
+        <p>Ông: Lê Văn Định</p>
+        <p>Bà: Nguyễn Thị Chuyên</p>
+        <p class="muted">Tam Chúc, Ninh Bình</p>
+      </div>
+    </div>
+    <p class="invite-sub reveal" id="inviteSub">TỚI DỰ LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</p>
+    <div class="names-big reveal">
+      <span class="script xl">Quang Hưng</span>
+      <span class="amp">&amp;</span>
+      <span class="script xl">Trà My</span>
+    </div>
+    <p class="full-names reveal">Bùi Đoàn Quang Hưng &nbsp;·&nbsp; Lê Trà My</p>
+  </section>
+
+  <!-- SỰ KIỆN -->
+  <section class="events" id="events">
+    <div class="side-tabs reveal" id="sideTabs" role="tablist">
+      <button role="tab" data-side="trai" class="active">Nhà Trai</button>
+      <button role="tab" data-side="gai">Nhà Gái</button>
+    </div>
+    <div id="eventList"></div>
+  </section>
+
+  <!-- ẢNH HỒNG -->
+  <section class="pink-photo">
+    <img src="assets/photos/duc_9631.jpg" alt="" loading="lazy" class="reveal">
+  </section>
+
+  <!-- OUR LOVE -->
+  <section class="ourlove">
+    <h2 class="cinzel reveal">OUR LOVE</h2>
+    <div class="trio reveal">
+      <img src="assets/thumbs/duc_0146.jpg" alt="" loading="lazy">
+      <img src="assets/thumbs/duc_0104.jpg" alt="" loading="lazy">
+      <img src="assets/thumbs/duc_0266.jpg" alt="" loading="lazy">
+    </div>
+    <p class="story reveal">Mỗi câu chuyện tình yêu đều có một hành trình riêng. Sau những ngày tháng cùng nhau trưởng thành, chúng tôi quyết định về chung một nhà và viết tiếp câu chuyện ấy bằng tình yêu, sự tin tưởng và hạnh phúc.</p>
+    <div class="vline"></div>
+  </section>
+
+  <!-- LỊCH -->
+  <section class="calendar-sec">
+    <div class="cal reveal">
+      <div class="seal gold"><span>♥</span></div>
+      <svg class="flower f-cal-l"><use href="#calla"/></svg>
+      <svg class="flower f-cal-r"><use href="#calla"/></svg>
+      <p class="cal-head">ĐÁM CƯỚI CỦA CHÚNG MÌNH<br>DIỄN RA VÀO</p>
+      <p class="script cal-month">January</p>
+      <p class="cal-sub">THÁNG 1</p>
+      <div class="cal-grid" id="calGrid"></div>
+      <span class="cal-year">2027</span>
+    </div>
+  </section>
+
+  <!-- ALBUM -->
+  <section class="album">
+    <h2 class="script xl reveal">Album of love</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- MỪNG CƯỚI -->
+  <section class="gift" id="gift">
+    <h2 class="script xl reveal">Hộp mừng cưới</h2>
+    <p class="gift-note reveal">Sự hiện diện của Quý khách là món quà quý giá nhất. Nếu không tiện đến dự, Quý khách có thể gửi lời chúc và quà mừng qua mã QR dưới đây.</p>
+    <div class="gift-cards">
+      <div class="gift-card reveal">
+        <p class="gc-role">Mừng cưới chú rể</p>
+        <img src="assets/qr/chure.jpg" alt="QR chuyển khoản Bùi Đoàn Quang Hưng - Techcombank" loading="lazy" data-zoom>
+        <p class="gc-name">BÙI ĐOÀN QUANG HƯNG</p>
+        <p class="gc-bank">Techcombank</p>
+        <button class="copy" data-copy="19080388888">19080388888 <small>Sao chép</small></button>
+      </div>
+      <div class="gift-card reveal">
+        <p class="gc-role">Mừng cưới cô dâu</p>
+        <img src="assets/qr/codau.jpg" alt="QR chuyển khoản Lê Trà My - Techcombank" loading="lazy" data-zoom>
+        <p class="gc-name">LÊ TRÀ MY</p>
+        <p class="gc-bank">Techcombank</p>
+        <button class="copy" data-copy="19071873969011">19071873969011 <small>Sao chép</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- XÁC NHẬN THAM DỰ -->
+  <section class="rsvp" id="rsvp">
+    <p class="rsvp-lead reveal">Hãy xác nhận sự có mặt của Quý Khách để gia đình chúng tôi chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng!</p>
+    <form class="rsvp-card reveal" id="rsvpForm">
+      <h3>Xác nhận tham dự</h3>
+      <label>Họ và tên
+        <input name="name" required placeholder="Nhập tên của bạn" autocomplete="name">
+      </label>
+      <fieldset>
+        <legend>Bạn sẽ tham dự chứ?</legend>
+        <label class="radio"><input type="radio" name="attend" value="yes" checked> Có, tôi sẽ tham dự</label>
+        <label class="radio"><input type="radio" name="attend" value="no"> Tôi bận, rất tiếc không thể tham dự</label>
+      </fieldset>
+      <label id="countWrap">Số lượng người tham dự
+        <select name="count">
+          <option value="1">1 người</option><option value="2">2 người</option><option value="3">3 người</option>
+          <option value="4">4 người</option><option value="5">5 người trở lên</option>
+        </select>
+      </label>
+      <label>Lời chúc gửi cô dâu chú rể
+        <textarea name="wish" rows="3" placeholder="Viết lời chúc của bạn..."></textarea>
+      </label>
+      <input type="hidden" name="side">
+      <button type="submit" class="btn-primary">Gửi xác nhận</button>
+      <p class="rsvp-msg" id="rsvpMsg" hidden></p>
+    </form>
+  </section>
+
+  <!-- CẢM ƠN -->
+  <section class="thanks">
+    <img src="assets/photos/duc_9773.jpg" alt="" loading="lazy">
+    <div class="thanks-text">
+      <span class="script xl reveal">Thank you</span>
+      <p class="reveal">Cảm ơn Quý Khách đã dành tình cảm cho gia đình chúng tôi! Sự hiện diện của Quý Khách chính là món quà ý nghĩa nhất, gia đình chúng tôi vô cùng trân quý khi được cùng Quý Khách chia sẻ niềm hạnh phúc trong ngày trọng đại này.</p>
+    </div>
+  </section>
+
+  <footer class="foot">Quang Hưng &amp; Trà My · 02.01.2027</footer>
+</main>
+
+<!-- Nút nổi -->
+<div class="fab" id="fab" hidden>
+  <button id="btnMusic" class="fab-btn" aria-label="Bật/tắt nhạc" hidden>♫</button>
+  <a href="#gift" class="fab-btn" aria-label="Mừng cưới">🎁</a>
+  <a href="#rsvp" class="fab-btn" aria-label="Xác nhận tham dự">✉</a>
+</div>
+
+<!-- Xem ảnh lớn -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Đóng">×</button>
+  <button class="lb-prev" aria-label="Ảnh trước">‹</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Ảnh sau">›</button>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<audio id="bgm" loop preload="none"></audio>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
