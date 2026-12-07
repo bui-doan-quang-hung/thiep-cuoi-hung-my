@@ -3,7 +3,8 @@
   var W = window.WEDDING;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Luôn chạy hiệu ứng & tự cuộn, kể cả khi máy khách tắt hiệu ứng động của hệ điều hành
+  var reduceMotion = false;
 
   /* ---------- Tham số trên link: ?nha=trai|gai & ?to=Tên khách ---------- */
   var params = new URLSearchParams(location.search);

@@ -379,9 +379,5 @@ section { position: relative; }
   .lace-in .script { font-size: 1.8rem; }
   .gift-cards { grid-template-columns: 1fr; max-width: 260px; margin: 0 auto; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  * { animation: none !important; }
-}
 #btnScroll { font-size: .8rem; letter-spacing: -1px; }
 #btnScroll.active { background: rgba(201, 161, 95, .95); }
