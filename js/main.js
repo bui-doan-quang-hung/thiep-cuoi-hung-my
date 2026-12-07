@@ -98,18 +98,19 @@
   }
 
   /* ---------- Nhạc nền ---------- */
-  var audio = $("#bgm"), musicBtn = $("#btnMusic"), musicOk = false;
+  var audio = $("#bgm"), musicBtn = $("#btnMusic");
   if (W.music) {
     audio.src = W.music;
     audio.volume = 0.7;
     audio.preload = "auto";
-    audio.addEventListener("canplay", function () { musicOk = true; musicBtn.hidden = false; }, { once: true });
+    musicBtn.hidden = false;
     audio.addEventListener("error", function () { musicBtn.hidden = true; });
   }
   function playMusic() {
     if (!W.music) return;
     var p = audio.play();
-    if (p && p.then) p.then(function () { musicBtn.classList.add("playing"); }).catch(function () {});
+    musicBtn.classList.add("playing");
+    if (p && p.catch) p.catch(function () { musicBtn.classList.remove("playing"); });
   }
   musicBtn.addEventListener("click", function () {
     if (audio.paused) { audio.play(); musicBtn.classList.add("playing"); }
