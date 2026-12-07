@@ -291,7 +291,7 @@ section { position: relative; }
 .gift-card img { width: 100%; border-radius: 10px; cursor: zoom-in; }
 
 /* Hộp quà che mã QR: chạm để mở */
-.qr-box { position: relative; border-radius: 10px; overflow: hidden; }
+.qr-box { position: relative; border-radius: 10px; padding-bottom: 2px; }
 .qr-box img { display: block; }
 .qr-cover {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
