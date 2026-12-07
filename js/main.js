@@ -249,6 +249,9 @@
     if (!b) return;
     lbShow(W.album.map(function (n) { return "assets/photos/" + n + ".jpg"; }), +b.dataset.i);
   });
+  $$(".qr-cover").forEach(function (btn) {
+    btn.addEventListener("click", function () { btn.parentNode.classList.add("open"); });
+  });
   $$("[data-zoom]").forEach(function (img) {
     img.addEventListener("click", function () { lbShow([img.src], 0); });
   });
