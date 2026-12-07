@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tạo link thiệp có tên khách</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f6f0f0; color: #2b1a1d; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.3rem; color: #5d041e; margin: 0 0 4px; }
+  p.note { margin: 0 0 16px; color: #6d5a5e; font-size: .92rem; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: .95rem; }
+  textarea { width: 100%; min-height: 150px; padding: 10px; font: inherit; border: 1px solid #d9c6c9; border-radius: 8px; box-sizing: border-box; }
+  .sides { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sides label { font-weight: 400; margin: 0; padding: 8px 14px; border: 1px solid #d9c6c9; border-radius: 999px; background: #fff; cursor: pointer; }
+  .sides input { accent-color: #5d041e; }
+  button { font: inherit; cursor: pointer; }
+  .main-btn { margin-top: 16px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #5d041e; color: #fff; font-size: 1rem; }
+  .row { display: flex; gap: 8px; align-items: center; background: #fff; border-radius: 10px; padding: 10px 12px; margin-top: 10px; box-shadow: 0 2px 8px rgba(93,4,30,.08); }
+  .row .info { flex: 1; min-width: 0; }
+  .row b { display: block; }
+  .row a { display: block; font-size: .78rem; color: #8a4858; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row button { flex: none; border: 1px solid #5d041e; background: #fff; color: #5d041e; border-radius: 6px; padding: 6px 10px; font-size: .85rem; }
+  .row button.ok { background: #5d041e; color: #fff; }
+  .all { margin-top: 14px; display: flex; gap: 8px; }
+  .all button { flex: 1; padding: 10px; border: 1px solid #5d041e; border-radius: 8px; background: #fff; color: #5d041e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tạo link thiệp có tên khách</h1>
+  <p class="note">Mỗi dòng một tên, ví dụ "Cô Lan", "Anh Nam &amp; gia đình". Bấm "Tạo link" rồi sao chép từng link gửi qua Zalo/Messenger.</p>
+
+  <label for="names">Danh sách khách mời</label>
+  <textarea id="names" placeholder="Cô Lan&#10;Anh Nam &amp; gia đình&#10;Bạn Hoa"></textarea>
+
+  <label>Gửi khách của</label>
+  <div class="sides">
+    <label><input type="radio" name="side" value="trai" checked> Nhà Trai (Lễ Thành Hôn)</label>
+    <label><input type="radio" name="side" value="gai"> Nhà Gái (Lễ Vu Quy)</label>
+    <label><input type="radio" name="side" value=""> Chung (có nút chuyển)</label>
+  </div>
+
+  <button class="main-btn" id="make">Tạo link</button>
+  <div id="out"></div>
+  <div class="all" id="allWrap" hidden>
+    <button id="copyAll">Sao chép tất cả (tên + link)</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var base = location.href.replace(/tao-link\.html.*$/, "");
+  var out = document.getElementById("out"), list = [];
+
+  function copy(text, btn, label) {
+    var done = function () {
+      btn.textContent = "Đã chép ✓"; btn.classList.add("ok");
+      setTimeout(function () { btn.textContent = label; btn.classList.remove("ok"); }, 1500);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
+    else {
+      var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      t.remove(); done();
+    }
+  }
+
+  document.getElementById("make").addEventListener("click", function () {
+    var side = document.querySelector('input[name="side"]:checked').value;
+    var names = document.getElementById("names").value.split("\n")
+      .map(function (s) { return s.trim(); }).filter(Boolean);
+    list = names.map(function (n) {
+      var q = (side ? "?nha=" + side + "&" : "?") + "to=" + encodeURIComponent(n);
+      return { name: n, url: base + q };
+    });
+    out.innerHTML = "";
+    list.forEach(function (it) {
+      var row = document.createElement("div"); row.className = "row";
+      var info = document.createElement("div"); info.className = "info";
+      var b = document.createElement("b"); b.textContent = it.name;
+      var a = document.createElement("a"); a.href = it.url; a.target = "_blank"; a.textContent = it.url;
+      info.appendChild(b); info.appendChild(a);
+      var btn = document.createElement("button"); btn.textContent = "Sao chép";
+      btn.addEventListener("click", function () { copy(it.url, btn, "Sao chép"); });
+      row.appendChild(info); row.appendChild(btn); out.appendChild(row);
+    });
+    document.getElementById("allWrap").hidden = list.length < 2;
+  });
+
+  document.getElementById("copyAll").addEventListener("click", function () {
+    copy(list.map(function (it) { return it.name + ": " + it.url; }).join("\n"), this, "Sao chép tất cả (tên + link)");
+  });
+})();
+</script>
+</body>
+</html>
