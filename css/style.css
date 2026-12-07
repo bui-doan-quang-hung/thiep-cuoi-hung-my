@@ -350,3 +350,5 @@ section { position: relative; }
   .reveal { opacity: 1; transform: none; transition: none; }
   * { animation: none !important; }
 }
+#btnScroll { font-size: .8rem; letter-spacing: -1px; }
+#btnScroll.active { background: rgba(201, 161, 95, .95); }

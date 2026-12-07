@@ -95,7 +95,46 @@
     $("#fab").hidden = false;
     playMusic();
     startPetals();
+    if (W.autoScroll !== false && !reduceMotion) setTimeout(autoScrollStart, 2500);
   }
+
+  /* ---------- Tự động cuộn ---------- */
+  var AS = { on: false, paused: false, y: 0, last: 0, timer: null, speed: W.autoScrollSpeed || 38 };
+  var asBtn = $("#btnScroll");
+  function asSetBtn() {
+    asBtn.classList.toggle("active", AS.on);
+    asBtn.setAttribute("aria-label", AS.on ? "Tắt tự cuộn" : "Bật tự cuộn");
+    asBtn.textContent = AS.on ? "❚❚" : "▼";
+  }
+  function autoScrollStart() {
+    AS.on = true; AS.paused = false; AS.y = window.scrollY; AS.last = 0;
+    asSetBtn();
+    requestAnimationFrame(asStep);
+  }
+  function autoScrollStop() { AS.on = false; clearTimeout(AS.timer); asSetBtn(); }
+  function asStep(t) {
+    if (!AS.on) return;
+    if (!AS.paused && lb.hidden && !document.hidden) {
+      var dt = AS.last ? Math.min(100, t - AS.last) : 16;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      if (Math.abs(window.scrollY - AS.y) > 2) AS.y = window.scrollY; // khách đã tự cuộn
+      AS.y = Math.min(max, AS.y + AS.speed * dt / 1000);
+      window.scrollTo({ top: AS.y, behavior: "instant" });
+      if (AS.y >= max - 1) { autoScrollStop(); return; }
+    }
+    AS.last = t;
+    requestAnimationFrame(asStep);
+  }
+  function asUserPause(e) {
+    if (!AS.on || (e && e.target && e.target.closest && e.target.closest(".fab"))) return;
+    AS.paused = true;
+    clearTimeout(AS.timer);
+    AS.timer = setTimeout(function () { AS.y = window.scrollY; AS.paused = false; }, 5000);
+  }
+  ["wheel", "touchstart", "touchmove", "keydown", "mousedown"].forEach(function (ev) {
+    window.addEventListener(ev, asUserPause, { passive: true });
+  });
+  asBtn.addEventListener("click", function () { AS.on ? autoScrollStop() : autoScrollStart(); });
 
   /* ---------- Nhạc nền ---------- */
   var audio = $("#bgm"), musicBtn = $("#btnMusic");

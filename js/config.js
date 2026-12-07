@@ -2,6 +2,10 @@
    CẤU HÌNH THIỆP — sửa thông tin ở đây, không cần đụng code khác
    ========================================================= */
 window.WEDDING = {
+  // Tự động cuộn sau khi mở thiệp (false để tắt) và tốc độ (px mỗi giây)
+  autoScroll: true,
+  autoScrollSpeed: 38,
+
   // Nhạc nền: chép file mp3 vào assets/music.mp3 (để trống "" thì ẩn nút nhạc)
   music: "assets/music.mp3",
 
