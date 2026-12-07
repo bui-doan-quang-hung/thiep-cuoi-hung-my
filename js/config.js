@@ -11,7 +11,7 @@ window.WEDDING = {
 
   // Nơi nhận xác nhận tham dự (Google Apps Script / Formspree...).
   // Để trống "" thì xác nhận chỉ hiện lời cảm ơn trên máy khách.
-  rsvpEndpoint: "",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbymH4QESKyvT_AG-5oCzq6xbDCCe00dP-8CU8vJPEosEm8Hy2zuNNlzIHmBB1Qg6kzB/exec",
 
   // Link mặc định (không có ?nha=...) hiển thị bên nào trước
   defaultSide: "trai",
