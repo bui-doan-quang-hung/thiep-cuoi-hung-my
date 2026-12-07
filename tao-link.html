@@ -77,9 +77,13 @@
     var names = document.getElementById("names").value.split("\n")
       .map(function (s) { return s.trim(); }).filter(Boolean);
     var gio = document.getElementById("gio").value.trim();
+    // Giữ nguyên tiếng Việt cho dễ đọc/sửa: chỉ mã hoá ký tự đặc biệt, dấu cách → "+"
+    var enc = function (s) {
+      return s.replace(/[%&#+=?\/\\"'<>]/g, encodeURIComponent).replace(/\s+/g, "+");
+    };
     list = names.map(function (n) {
-      var q = (side ? "?nha=" + side + "&" : "?") + "to=" + encodeURIComponent(n) +
-        (gio ? "&gio=" + encodeURIComponent(gio) : "");
+      var q = (side ? "?nha=" + side + "&" : "?") + "to=" + enc(n) +
+        (gio ? "&gio=" + enc(gio) : "");
       return { name: n, url: base + q };
     });
     out.innerHTML = "";
