@@ -196,7 +196,6 @@
         '<a class="btn-map" target="_blank" rel="noopener" href="' + map + '">XEM CHỈ ĐƯỜNG</a>' +
         "</article>";
     }).join("");
-    $("#inviteSub").textContent = S.inviteSub;
     $$("#sideTabs button").forEach(function (b) {
       var on = b.dataset.side === side;
       b.classList.toggle("active", on);
