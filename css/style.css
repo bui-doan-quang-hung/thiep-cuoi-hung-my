@@ -197,7 +197,12 @@ section { position: relative; }
 
 /* Lời mời */
 .invite { padding: 44px 20px 30px; text-align: center; }
-.guest-line { margin: 0 0 18px; color: var(--muted); font-style: italic; }
+.guest-line { margin: 0 0 26px; color: var(--muted); font-style: italic; }
+.guest-line::after {
+  content: "♥"; display: block; width: 240px; max-width: 80%; margin: 14px auto 0;
+  font-style: normal; font-size: .85rem; line-height: 1; color: var(--wine);
+  background: linear-gradient(90deg, transparent, var(--wine) 30%, var(--wine) 42%, transparent 44%, transparent 56%, var(--wine) 58%, var(--wine) 70%, transparent) center / 100% 1px no-repeat;
+}
 .guest-line b { display: block; font-family: var(--script); font-style: normal; font-weight: 400; font-size: 2.4rem; color: var(--wine); }
 .invite-title { margin: 0 0 30px; font-size: 1.05rem; font-weight: 500; letter-spacing: .02em; color: var(--wine-d); line-height: 1.5; }
 .families { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
