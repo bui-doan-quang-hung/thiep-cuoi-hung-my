@@ -11,6 +11,7 @@
   h1 { font-size: 1.3rem; color: #5d041e; margin: 0 0 4px; }
   p.note { margin: 0 0 16px; color: #6d5a5e; font-size: .92rem; }
   label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: .95rem; }
+  #gio { width: 100%; padding: 10px; font: inherit; border: 1px solid #d9c6c9; border-radius: 8px; box-sizing: border-box; }
   textarea { width: 100%; min-height: 150px; padding: 10px; font: inherit; border: 1px solid #d9c6c9; border-radius: 8px; box-sizing: border-box; }
   .sides { display: flex; gap: 8px; flex-wrap: wrap; }
   .sides label { font-weight: 400; margin: 0; padding: 8px 14px; border: 1px solid #d9c6c9; border-radius: 999px; background: #fff; cursor: pointer; }
@@ -42,6 +43,10 @@
     <label><input type="radio" name="side" value=""> Chung (có nút chuyển)</label>
   </div>
 
+  <label for="gio">Giờ mời Bữa tiệc chung vui (01.01.2027)</label>
+  <input id="gio" type="text" placeholder="Ví dụ: 17:00 — để trống nếu không ghi giờ" list="gioGoiY">
+  <datalist id="gioGoiY"><option value="10:00"><option value="11:00"><option value="16:00"><option value="17:00"><option value="18:00"></datalist>
+
   <button class="main-btn" id="make">Tạo link</button>
   <div id="out"></div>
   <div class="all" id="allWrap" hidden>
@@ -71,8 +76,10 @@
     var side = document.querySelector('input[name="side"]:checked').value;
     var names = document.getElementById("names").value.split("\n")
       .map(function (s) { return s.trim(); }).filter(Boolean);
+    var gio = document.getElementById("gio").value.trim();
     list = names.map(function (n) {
-      var q = (side ? "?nha=" + side + "&" : "?") + "to=" + encodeURIComponent(n);
+      var q = (side ? "?nha=" + side + "&" : "?") + "to=" + encodeURIComponent(n) +
+        (gio ? "&gio=" + encodeURIComponent(gio) : "");
       return { name: n, url: base + q };
     });
     out.innerHTML = "";

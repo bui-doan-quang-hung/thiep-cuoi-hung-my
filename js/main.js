@@ -11,6 +11,8 @@
   var lockedSide = W.sides[sideParam] ? sideParam : null;
   var side = lockedSide || W.defaultSide;
   var guest = (params.get("to") || params.get("khach") || "").trim().slice(0, 80);
+  // ?gio=17:00 → giờ của "Bữa tiệc chung vui" riêng cho link này
+  var partyTime = (params.get("gio") || "").trim().slice(0, 20);
 
   if (guest) {
     var og = $("#opGuest");
@@ -184,11 +186,12 @@
     var S = W.sides[side];
     var map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.address);
     $("#eventList").innerHTML = S.events.map(function (ev) {
+      var time = partyTime && /TIỆC/.test(ev.title) ? partyTime : ev.time;
       return '<article class="ev-card reveal in">' +
         "<h3>" + esc(ev.title) + "</h3>" +
         '<p class="ev-week">ĐƯỢC TỔ CHỨC VÀO ' + esc(ev.weekday) + "</p>" +
         '<div class="ev-date">' +
-          (ev.time ? '<span class="ev-time">' + esc(ev.time) + "</span>" : "") +
+          (time ? '<span class="ev-time">' + esc(time) + "</span>" : "") +
           "<span>" + esc(ev.date) + "</span></div>" +
         '<p class="ev-lunar">(' + esc(ev.lunar) + ")</p>" +
         "<h4>" + esc(S.place) + "</h4>" +
