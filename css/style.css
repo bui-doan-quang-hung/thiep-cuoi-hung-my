@@ -62,7 +62,7 @@ button { font: inherit; cursor: pointer; }
 @keyframes pulse { 50% { box-shadow: 0 8px 30px rgba(93, 4, 30, .55); transform: scale(1.04); } }
 
 /* Máy Save the Date (CSS) */
-.machine-wrap { position: relative; padding-right: 34px; }
+.machine-wrap { position: relative; padding: 0 34px; }
 .machine {
   position: relative; width: 220px; height: 360px;
   border-radius: 110px 110px 14px 14px;
